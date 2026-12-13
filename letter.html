@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Letter | For Devan</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--navy:#101f3c;--dark:#09152b;--sky:#8ecae6;--pink:#f4b9cf;--ink:#111827}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;overflow-x:hidden;font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#f5faff,#fff0f5 55%,#eaf7ff);color:var(--ink)}
+h1,h2,h5,.navbar-brand{font-family:'Playfair Display',serif}
+.navbar{background:var(--navy);padding:15px 25px;box-shadow:0 3px 15px #0002;position:relative;z-index:5}
+.navbar-brand{color:var(--sky)!important;font-size:1.7rem;font-weight:bold}
+.nav-link{color:white!important;margin:0 10px;transition:.3s}.nav-link:hover,.nav-link.active{color:var(--sky)!important}
+.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.heart{position:absolute;bottom:-50px;left:var(--x);font-size:var(--s);color:#e77ea644;animation:rise var(--t) linear var(--d) infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1}
+.intro{text-align:center;padding:65px 20px 5px}
+.eyebrow{color:#bd6f91;text-transform:uppercase;letter-spacing:4px;font-size:11px;font-weight:600}
+.intro h1{color:var(--navy);font-size:clamp(2.5rem,6vw,4rem);margin:13px 0}
+.intro p{max-width:570px;margin:auto;color:#58677c;font-size:14px;line-height:2}
+.stage{min-height:475px;display:flex;align-items:center;justify-content:center;padding:35px 20px 65px;perspective:1200px}
+.envelope-wrap{width:min(440px,92vw);height:270px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 25px #101f3c29);transition:transform .3s;outline:none}
+.envelope-wrap:hover{transform:translateY(-6px)}
+.envelope{position:absolute;inset:0;border-radius:0 0 13px 13px;background:#f4b9cf}
+.back{position:absolute;inset:0;background:#f8cbd9;border-radius:0 0 13px 13px}
+.preview{position:absolute;left:7%;width:86%;height:88%;bottom:5%;z-index:2;background:#fffdfb;border-radius:7px;padding:23px 15px;text-align:center;box-shadow:0 3px 12px #101f3c14;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.preview .heart-icon{font-size:28px;color:#d77d9e}.preview h2{color:var(--navy);font-size:24px;margin:8px 0}.preview p{color:#7a8493;font-size:11px;letter-spacing:1px}
+.front{position:absolute;inset:0;z-index:3;background:#f4b9cf;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 13px 13px}
+.flap{position:absolute;top:0;left:0;width:100%;height:62%;z-index:4;background:#e99fbb;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+.seal{position:absolute;z-index:5;width:52px;height:52px;left:50%;top:48%;transform:translate(-50%,-50%);border-radius:50%;background:#b85f82;color:white;display:grid;place-items:center;font-size:25px;transition:.3s}
+.hint{position:absolute;top:calc(100% + 20px);width:100%;text-align:center;color:#9d617b;font-size:12px;letter-spacing:1px}
+.envelope-wrap.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope-wrap.open .preview{transform:translateY(-145px);transition-delay:.2s}
+.envelope-wrap.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.modal-letter{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:#09152bcc;backdrop-filter:blur(7px)}
+.modal-letter.show{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.paper{position:relative;width:min(650px,100%);max-height:85vh;overflow-y:auto;background:#fffdf9;border-radius:12px;padding:clamp(28px,6vw,55px);box-shadow:0 20px 60px #0004;border:1px solid #f2e5e8;animation:paperin .4s}
+@keyframes paperin{from{transform:translateY(20px) scale(.97)}to{transform:none}}
+.paper:before{content:'♡';position:absolute;top:15px;right:24px;color:#e6a1ba;font-size:25px}
+.date{color:#bd7892;letter-spacing:2px;text-transform:uppercase;font-size:10px;font-weight:600}
+.paper h2{color:var(--navy);font-size:clamp(1.8rem,5vw,2.5rem);margin:12px 0 22px}
+.paper p{color:#4b5563;font-size:14px;line-height:2.05;margin-bottom:17px;white-space:pre-line}
+.signature{color:#a95f7e!important;font-family:'Playfair Display',serif;font-size:22px!important;margin-top:25px}
+.close{display:block;margin:22px auto 0;border:0;border-radius:30px;padding:11px 25px;background:var(--navy);color:white;font:12px 'Poppins',sans-serif;transition:.3s}
+.close:hover{background:#287ba5;transform:translateY(-2px)}
+.music{width:min(650px,calc(100% - 40px));margin:0 auto 75px;padding:28px;text-align:center;background:#ffffffc9;border:1px solid #e79ebb59;border-radius:20px;box-shadow:0 8px 25px #101f3c12}
+.music h2{color:var(--navy);font-size:27px;margin-bottom:8px}.music p{color:#65748a;font-size:12px;margin-bottom:18px}.music audio{width:100%;max-width:430px}.music small{display:block;margin-top:12px;color:#bd6f91;font-size:11px}
+footer{position:relative;z-index:1;background:var(--dark);color:white;text-align:center;padding:25px 15px;font-size:12px}footer span{color:var(--pink)}
+@media(max-width:576px){.navbar{padding:13px 5%}.navbar-brand{font-size:1.35rem}.nav-link{margin:0;padding:8px 0}.intro{padding-top:48px}.stage{min-height:410px}.envelope-wrap{height:230px}.preview{padding:18px 12px}.envelope-wrap.open .preview{transform:translateY(-120px)}.music{padding:23px 17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="hearts" aria-hidden="true">
+<span class="heart" style="--x:8%;--s:22px;--t:14s;--d:0s">♥</span>
+<span class="heart" style="--x:19%;--s:15px;--t:17s;--d:4s">♡</span>
+<span class="heart" style="--x:33%;--s:28px;--t:15s;--d:2s">♥</span>
+<span class="heart" style="--x:49%;--s:17px;--t:18s;--d:7s">♡</span>
+<span class="heart" style="--x:64%;--s:24px;--t:16s;--d:1s">♥</span>
+<span class="heart" style="--x:78%;--s:19px;--t:13s;--d:5s">♡</span>
+<span class="heart" style="--x:91%;--s:27px;--t:19s;--d:3s">♥</span>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container-fluid">
+<a class="navbar-brand" href="index.html">For Devan ♡</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navbarNav"><div class="navbar-nav ms-auto">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link" href="memories.html">Our Memories</a>
+<a class="nav-link active" href="letter.html">A Little Letter</a>
+</div></div></div></nav>
+
+<main>
+<section class="intro">
+<span class="eyebrow">Ada yang mau ngasih surat buat Devan...</span>
+<h1>Surat Agent Rahasia</h1>
+<p>pssstt... ada pesan rahasia buat devan! valle udah sembunyiin semuanya di dalam amplop ini. 
+    coba intip isinya, siapa tau ada sesuatu yang bikin devan senyum hehe ♡ ♡
+    maaf gabisa romantis...
+</p>
+</section>
+
+<section class="stage">
+<div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open the letter" aria-expanded="false">
+<div class="envelope">
+<div class="back"></div>
+<div class="preview">
+<div class="heart-icon">♡</div>
+<h2>For You</h2>
+<p>OPEN WHEN YOU'RE READY</p>
+</div>
+<div class="front"></div>
+<div class="flap"></div>
+<div class="seal">♡</div>
+</div>
+<div class="hint">✧ tap the envelope to open ✧</div>
+</div>
+</section>
+
+<section class="music">
+<h2>Lagu yang cocok untuk baca suratnya ♡</h2>
+<p>karena kadang, lagu bisa ngomongin hal-hal 
+    yang bahkan aku sendiri bingung gimana cara nyampeinnya ke kamu. >< 🤍</p>
+<audio controls loop preload="metadata">
+<source src="music/songs About You.mp4" type="audio/mpeg">
+Your browser does not support audio.
+</audio>
+<small>♫ Press play and enjoy this little moment.</small>
+</section>
+</main>
+
+<div class="modal-letter" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+<article class="paper">
+<span class="date">A letter just for you · 2026</span>
+<h2 id="letterTitle">Dear Devan,</h2>
+<p>Hai, Sayangkuuuuuuuu, Cintakuuuuuuuu, kesayangankuuu, intinya MY LOVEEEE DEH! ♡
+
+Pertama-tama, Vallerie cuma mau bilang kalau Vallerie bersyukur banget bisa mengenal Devan. Dari sekian banyak orang yang bisa Vallerie temui, ternyata Tuhan mempertemukan Vallerie sama seseorang seperti Devan. And honestly, that's one of the things I'm really grateful for.
+
+Terima kasih sudah menjadi bagian dari hari-hari Vallerie. Terima kasih untuk setiap perhatian kecil, setiap cerita, setiap tawa, setiap obrolan random yang kadang nggak jelas arahnya ke mana, dan semua hal sederhana yang mungkin buat Devan biasa aja, tetapi sebenarnya berarti banyak buat Vallerie.
+
+Vallerie nggak tahu apakah Devan sadar atau nggak, tapi kehadiran Devan sudah memberikan banyak kebahagiaan buat Vallerie. Bahkan, hal-hal kecil yang Devan lakukan terkadang bisa membuat hari Vallerie jauh lebih menyenangkan. Jadi, jangan pernah berpikir kalau kehadiran Devan nggak berarti, ya?
+
+Vallerie juga mau Devan selalu ingat satu hal: Devan adalah seseorang yang sangat berharga. Please, jangan terlalu keras sama diri sendiri, ya, sayang. Nggak semua hal harus berjalan sempurna, nggak semua masalah harus selesai dalam satu hari, dan Devan juga nggak harus selalu terlihat kuat setiap saat.
+
+Kalau suatu hari Devan merasa capek, sedih, kecewa, bingung, atau bahkan lagi nggak tahu harus bagaimana, cerita aja ke Vallerie, ya? Jangan dipendam sendirian. Devan nggak perlu selalu punya jawaban untuk semuanya. Kalau memang belum bisa menemukan solusinya, nggak apa-apa. Kita pikirin pelan-pelan, sama-sama.
+
+And please remember, Devan doesn't have to go through everything alone.
+
+Vallerie mau Devan tahu kalau Vallerie juga ingin menjadi tempat Devan pulang ketika dunia terasa sedikit terlalu ramai. Tempat Devan bisa bercerita tanpa takut dihakimi, tempat Devan bisa menjadi diri sendiri tanpa harus berpura-pura baik-baik saja.
+
+Oh iya, satu hal lagi yang mau Vallerie bilang...
+
+Devan, kamu selama ini sudah selalu mengusahakan kebahagiaan buat Vallerie. Kamu berusaha membuat Vallerie senang, memberikan perhatian, meluangkan waktu, dan melakukan banyak hal supaya Vallerie bisa tersenyum. Terus, masa Vallerie nggak boleh mengusahakan kebahagiaan buat Devan juga?
+
+HEHEHE, nggak adil dong kalau cuma Devan yang boleh berusaha! Vallerie juga mau! Vallerie juga mau jadi alasan Devan tersenyum, mau menemani Devan melewati hari-hari yang berat, dan mau memberikan hal-hal kecil yang bisa membuat Devan merasa disayangi.
+
+So, please let me love you in my own little ways, okay? ♡
+
+Vallerie mungkin nggak selalu bisa menemukan kata-kata yang tepat untuk mengungkapkan semuanya. Kadang mungkin Vallerie juga suka random, suka banyak cerita, suka tiba-tiba ngomong hal yang nggak penting, atau bahkan sedikit menyebalkan (yang ini jangan dibantah, ya HAHAHA). But one thing is certain, Vallerie benar-benar menghargai dan menyayangi Devan.
+
+Ada satu quotes yang Vallerie suka:
+
+"Love isn't always about grand gestures. Sometimes, it's simply choosing to stay, to listen, to understand, and to make someone's ordinary days feel a little more special."
+
+Karena menurut Vallerie, menyayangi seseorang bukan cuma tentang memberikan hadiah atau mengatakan kata-kata manis. Tetapi juga tentang mau mendengarkan, memahami, menghargai, dan tetap berusaha membuat satu sama lain merasa dicintai, bahkan melalui hal-hal yang sederhana.
+
+Vallerie juga mau menyelipkan satu ayat yang semoga bisa selalu Devan ingat:
+
+"Aku telah mengasihi engkau dengan kasih yang kekal, sebab itu Aku melanjutkan kasih setia-Ku kepadamu."
+— Yeremia 31:3
+
+Semoga ayat ini selalu mengingatkan Devan bahwa kasih Tuhan nggak pernah berakhir. Tuhan selalu menyertai setiap langkah Devan, bahkan ketika ada hari-hari yang terasa sulit. Kasih Tuhan akan selalu menjadi tempat untuk kembali dan sumber kekuatan ketika Devan merasa kehilangan arah.
+
+And remember, you're loved more than you know. ♡
+
+Vallerie juga berharap Devan nggak pernah kehilangan alasan untuk tersenyum. Semoga setiap impian Devan satu per satu bisa terwujud, semoga segala usaha Devan membuahkan hasil yang indah, dan semoga Devan selalu dikelilingi hal-hal baik. Kalau suatu saat semuanya terasa nggak sesuai rencana, semoga Devan tetap punya kekuatan untuk mencoba lagi.
+
+OH IYAAAA, satu hal yang hampir Vallerie lupain!!!
+
+SEMOGAAAA KAMU SUKAAAA SAMA WEB YANG VALLERIE BUATTTT!!! HAHAHAHA. Vallerie sudah berusaha mengumpulkan sedikit demi sedikit hal yang bisa menggambarkan betapa berartinya Devan buat Vallerie. Mungkin web-nya nggak sempurna, mungkin masih ada yang kurang, tapi semuanya dibuat dengan banyak usaha, waktu, dan tentunya kasih sayang. Jadi, kalau ada yang lucu atau sedikit aneh, TOLONG DIAPRESIASI YA, karena pembuatnya sudah bekerja keras WKWKWK.
+
+Terakhir, Vallerie mau bilang terima kasih karena sudah menjadi Devan. Terima kasih sudah hadir, sudah berusaha, sudah menyayangi Vallerie, dan sudah memberikan begitu banyak alasan untuk Vallerie bersyukur.
+
+Kalau boleh berharap, semoga kita bisa terus belajar memahami satu sama lain, saling mendukung, saling menguatkan, dan terus mengusahakan kebahagiaan bersama. Nggak harus selalu sempurna, yang penting kita sama-sama mau berusaha.
+
+And if I could remind you of one thing every single day, it would be this:
+
+**You are enough. You are precious. You are loved. And you will always deserve good things in life.**
+
+Thank you for being you, Devan. Jangan lupa bahagia, jangan lupa jaga diri, jangan lupa berdoa, dan jangan lupa kalau ada Vallerie yang selalu mendoakan hal-hal baik untuk kamu.
+
+I love youuuuu, my favourite human! ♡
+
+With lots and lots of love,
+Vallerie ♡
+
+</p>
+<p class="signature">With love,<br>Vallerie ♡</p>
+<button class="close" id="closeLetter" type="button">Close the letter</button>
+</article>
+</div>
+
+<footer>Made with <span>♡</span> especially for Devan.<br><br>A little letter, with lots of meaning.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const envelope=document.getElementById("envelope");
+const modal=document.getElementById("letterModal");
+const closeButton=document.getElementById("closeLetter");
+
+function openLetter(){
+  if(envelope.classList.contains("open")) return;
+  envelope.classList.add("open");
+  envelope.setAttribute("aria-expanded","true");
+  window.setTimeout(()=>{
+    modal.classList.add("show");
+    closeButton.focus();
+  },650);
+}
+
+function closeLetter(){
+  modal.classList.remove("show");
+  envelope.classList.remove("open");
+  envelope.setAttribute("aria-expanded","false");
+  envelope.focus();
+}
+
+envelope.addEventListener("click",openLetter);
+envelope.addEventListener("keydown",event=>{
+  if(event.key==="Enter"||event.key===" "){
+    event.preventDefault();
+    openLetter();
+  }
+});
+
+closeButton.addEventListener("click",closeLetter);
+modal.addEventListener("click",event=>{
+  if(event.target===modal)closeLetter();
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&modal.classList.contains("show"))closeLetter();
+});
+</script>
+</body>
+</html>
